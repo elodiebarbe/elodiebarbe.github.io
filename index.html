@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Élodie Barbé-Drouin — Projects</title>
+  <meta name="description" content="Projects by Élodie Barbé-Drouin, engineering student at Mines Paris – PSL: robotics, mechanical design, code.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#ffffff, #111111);
+      --ink: light-dark(#111111, #ededed);
+      --mute: light-dark(#6b6b6b, #9a9a9a);
+      --line: light-dark(#e6e6e6, #2a2a2a);
+      --pale: light-dark(#f5f5f5, #1c1c1c);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    main { max-width: 660px; margin: 0 auto; padding: clamp(48px, 10vw, 120px) 24px 80px; }
+    h1, h2, h3 { font-weight: 500; line-height: 1.3; margin: 0; }
+    h1 { font-size: 22px; }
+    h2 { font-size: 14px; font-weight: 400; color: var(--mute); margin-bottom: 20px; }
+    h3 { font-size: 16px; }
+    p { margin: 0; }
+    a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--line); }
+    a:hover { text-decoration-color: currentColor; }
+    section { margin-top: 72px; }
+    .mute { color: var(--mute); }
+    .acc { margin-top: 20px; }
+    .identite { display: flex; align-items: center; gap: 28px; }
+    .identite img { width: 170px; height: auto; border-radius: 6px; display: block; flex: none; }
+    @media (max-width: 480px) { .identite { flex-direction: column; align-items: flex-start; gap: 16px; } .identite img { width: 160px; } }
+    .liens { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 20px; }
+
+    .projets { list-style: none; margin: 0; padding: 0; }
+    .projets > li { padding: 28px 0; border-top: 1px solid var(--line); }
+    .projets > li:last-child { border-bottom: 1px solid var(--line); }
+    .date { color: var(--mute); font-size: 14px; }
+    .encours { font-size: 12px; margin-left: 6px; padding: 1px 8px; border: 1px solid var(--line); border-radius: 99px; white-space: nowrap; }
+    .resume { color: var(--mute); margin-top: 4px; font-size: 15px; line-height: 1.55; }
+
+    summary { display: flex; align-items: flex-start; gap: 24px; cursor: pointer; list-style: none; border-radius: 6px; }
+    summary::-webkit-details-marker { display: none; }
+    summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+    .vignette { flex: none; width: 240px; height: auto; aspect-ratio: 3/2; object-fit: cover; border-radius: 6px; background: var(--pale); }
+    .texte { min-width: 0; }
+    .voir { display: inline-flex; align-items: center; min-height: 34px; margin-top: 12px; padding: 0 14px; border: 1px solid var(--ink); border-radius: 99px; font-size: 14px; font-weight: 500; }
+    .plus::after { content: "+"; margin-left: 8px; }
+    .moins::after { content: "\2212"; margin-left: 8px; }
+    .moins, details[open] .plus { display: none; }
+    details[open] .moins { display: inline; }
+    summary:hover .voir { background: var(--ink); color: var(--bg); }
+    summary:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
+    .detail { margin-top: 24px; }
+    .detail p + p, .detail p + ul, .detail ul + p, .detail p + ol, .detail ol + p { margin-top: 10px; }
+    .detail ul, .detail ol { margin: 0; padding-left: 20px; }
+    .detail li + li { margin-top: 4px; }
+    .outils { font-size: 14px; color: var(--mute); margin-top: 14px; }
+
+    .ressources { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .ressources a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 99px; font-size: 14px; text-decoration: none; }
+    .ressources a:hover { border-color: var(--ink); }
+
+    .media { display: grid; gap: 12px; margin-top: 16px; }
+    .media video, .media img { width: 100%; border-radius: 6px; background: var(--pale); display: block; }
+    .media iframe { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 6px; }
+    .media figcaption { font-size: 14px; color: var(--mute); margin-top: 6px; }
+    .media figure { margin: 0; }
+
+    @media (max-width: 600px) { summary { flex-direction: column; gap: 14px; } .vignette { width: 100%; } }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="identite">
+      <img src="images/photo.jpg" alt="Élodie Barbé-Drouin">
+      <div>
+        <h1>Élodie Barbé-Drouin</h1>
+        <p class="mute">Engineering student · Mines Paris – PSL</p>
+    <p class="acc">My projects in robotics, mechanical design and code, with the presentations behind them.</p>
+    <nav class="liens">
+        <a href="cv-elodie-barbe-drouin.pdf" target="_blank" rel="noopener">CV</a>
+        <a href="mailto:elodie.barbe@etu.minesparis.psl.eu">E-mail</a>
+        <a href="https://www.linkedin.com/in/%C3%A9lodie-barb%C3%A9-drouin-02856937b/" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <h2>Projects</h2>
+    <ul class="projets">
+
+      <li>
+        <details>
+          <summary>
+            <img class="vignette" src="images/so101.jpg" alt="The SO-101 robot arm in the MuJoCo simulator" width="720" height="480">
+            <div class="texte">
+              <p class="date">Since Dec. 2026 <span class="encours">in progress</span></p>
+              <h3>SO-101 arm — peg transfer in simulation</h3>
+              <p class="resume">Teaching a robot arm a surgical training exercise, first in MuJoCo simulation, then on the real arm.</p>
+              <span class="voir"><span class="plus">See the project</span><span class="moins">Close</span></span>
+            </div>
+          </summary>
+          <div class="detail">
+            <p><em>Peg transfer</em> is a classic training exercise for laparoscopic surgery: pick up small pegs, move them from one board to another and set them down. It is a good testbed for the grasping and placement accuracy of a robot arm.</p>
+            <ol>
+              <li><strong>Simulation</strong>: model the scene and the LeRobot SO-101 arm in MuJoCo, and develop the controller without hardware.</li>
+              <li><strong>Real arm</strong>: once the simulation works, move to the physical SO-101.</li>
+            </ol>
+
+            <p class="outils">MuJoCo · Python · Control</p>
+          </div>
+        </details>
+      </li>
+
+      <li>
+        <details>
+          <summary>
+            <img class="vignette" src="images/drone.jpg" alt="The assembled drone with its pink origami frame" width="720" height="720" style="aspect-ratio:1">
+            <div class="texte">
+              <p class="date">Autumn 2026</p>
+              <h3>Designing and building a drone frame</h3>
+              <p class="resume">Designing a light, stiff drone frame: a 3D-printed sandwich with a Miura-ori folded core, reinforced with aluminium strips.</p>
+              <span class="voir"><span class="plus">See the project</span><span class="moins">Close</span></span>
+            </div>
+          </summary>
+          <div class="detail">
+            <p>MECAERO “Game of Drones” project at Mines Paris: a team of 18 students designs, builds and flies a drone. I was <strong>head of the Structures &amp; Materials office</strong> (7 students) and in charge of CAD.</p>
+            <p>Guiding idea: move material away from the neutral axis to gain stiffness without adding mass. Three architectures were explored in parallel (3D truss, topology optimization, origami) before choosing origami.</p>
+            <ul>
+              <li><strong>Miura-ori core</strong> modeled in Fusion from the folding equations, with the pattern oriented to the load in each zone (arms and central body).</li>
+              <li><strong>Three-part PLA sandwich</strong>, reinforced with twelve aluminium strips inserted on edge during a print pause.</li>
+              <li><strong>Result</strong>: a 193.7&nbsp;g frame, 36&nbsp;% lighter than the truss and 49&nbsp;% lighter than the optimized frame, validated by four test flights.</li>
+            </ul>
+            <div class="ressources">
+              <a href="docs/mecaero-chassis-origami.pdf" target="_blank" rel="noopener">My part (PDF presentation)</a>
+            </div>
+            <p class="outils">Fusion · 3D printing · Structures</p>
+          </div>
+        </details>
+      </li>
+
+      <li>
+        <details>
+          <summary>
+            <img class="vignette" src="images/bluerov.jpg" alt="3D model of the robot's electronics with the modeled cables in orange" width="720" height="480">
+            <div class="texte">
+              <p class="date">Nov. – Dec. 2025</p>
+              <h3>Digital twin of an underwater robot — Ifremer</h3>
+              <p class="resume">Adding a realistic compass to an underwater robot's simulator, disturbed by the magnetic field of its own electronics.</p>
+              <span class="voir"><span class="plus">See the project</span><span class="moins">Close</span></span>
+            </div>
+          </summary>
+          <div class="detail">
+            <p>Team project at Mines Paris with Ifremer, the French national institute for ocean science, in Villefranche-sur-Mer: improving the digital twin (simulator) of a BlueROV underwater robot. The topics came from the needs of Ifremer and of Mines Paris, which is developing its own underwater robot, and the team split the work into several tasks.</p>
+            <p><strong>My task: the magnetic field.</strong> Underwater, with no GPS, the compass is essential for heading, but the currents flowing inside the robot distort its reading. The goal was to reproduce this disturbance in the simulator.</p>
+            <ul>
+              <li><strong>Modeling</strong>: the robot's internal cables represented as current-carrying polylines, and motor currents reconstructed from how the ESCs work (three phases).</li>
+              <li><strong>ROS integration</strong>: reading the robot's position and the current intensity from their topics, then publishing the computed magnetic field, used by the simulator's compass.</li>
+              <li><strong>Testing</strong>: visualizing the field on the robot's 3D model, alongside the underwater simulator.</li>
+            </ul>
+            <div class="ressources">
+              <a href="docs/mig-champ-magnetique.pdf" target="_blank" rel="noopener">My part (PDF presentation)</a>
+            </div>
+            <p class="outils">ROS · Electromagnetism · Simulation</p>
+          </div>
+        </details>
+      </li>
+
+      <li>
+        <details>
+          <summary>
+            <img class="vignette" src="images/tipe.jpg" alt="Top view of the test rig: a wall of cork and paraffin wax between the two compartments" width="720" height="480">
+            <div class="texte">
+              <p class="date">2024 – 2025</p>
+              <h3>Thermal insulation with phase-change materials</h3>
+              <p class="resume">An Arduino-controlled wall model and a numerical model to test whether a layer of paraffin wax improves the insulation of a house.</p>
+              <span class="voir"><span class="plus">See the project</span><span class="moins">Close</span></span>
+            </div>
+          </summary>
+          <div class="detail">
+            <p>Year-long research project (TIPE) in preparatory classes. A phase-change material absorbs heat as it melts and releases it as it solidifies. The idea: build it into a wall to stabilize the indoor temperature. I worked with paraffin wax (melting point 47.5&nbsp;°C), compared with cork.</p>
+            <ul>
+              <li><strong>Test rig</strong>: two water compartments, “outside” and “inside”, separated by a wall held between two aluminium plates, all insulated with polystyrene.</li>
+              <li><strong>Control</strong>: an Arduino Uno reads two DS18B20 sensors (One-Wire protocol) and drives a heating resistor through a relay to keep the outside at 70&nbsp;°C, logging temperatures every 10&nbsp;s.</li>
+              <li><strong>Model</strong>: heat equation discretized in Python, with a state variable tracking the melting of the wax, then compared with measurements.</li>
+            </ul>
+            <p><strong>Results</strong>: the wax holds the temperature around its melting point, but cork insulates better. The best solution combines both, with wax on the outside and cork on the inside. A circulation cooling system then solidifies the wax again to close the cycle.</p>
+
+            <div class="ressources">
+              <a href="docs/tipe-presentation.pdf" target="_blank" rel="noopener">Full presentation (PDF, 70 slides, in French)</a>
+            </div>
+            <p class="outils">Heat transfer · Arduino · Python</p>
+          </div>
+        </details>
+      </li>
+
+    </ul>
+  </section>
+
+</main>
+</body>
+</html>
